@@ -134,6 +134,294 @@
         border: 1px solid var(--border);
         box-shadow: var(--shadow);
       }
+
+      /* ====== Mobile Menu ====== */
+      .mobile-menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        margin-left: 1rem;
+      }
+
+      .mobile-menu-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--ink);
+        margin: 3px 0;
+        transition: all 0.3s ease;
+        transform-origin: center;
+      }
+
+      .mobile-menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+      }
+
+      .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .mobile-menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      .mobile-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .mobile-menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100%;
+        background: var(--paper);
+        z-index: 1000;
+        transition: left 0.3s ease;
+        padding: 2rem 1.5rem;
+        box-shadow: var(--shadow);
+      }
+
+      .mobile-menu.active {
+        left: 0;
+      }
+
+      .mobile-menu .brand {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .mobile-menu nav.menu {
+        flex-direction: column;
+        gap: 0;
+        align-items: flex-start;
+      }
+
+      .mobile-menu nav.menu a {
+        width: 100%;
+        padding: 1rem 0;
+        margin: 0;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        text-align: left;
+        font-size: 1.1rem;
+      }
+
+      .mobile-menu nav.menu a:hover {
+        background: transparent;
+        transform: translateX(8px);
+      }
+
+      .mobile-menu nav.menu a::after {
+        display: none;
+      }
+
+      .mobile-menu .lang {
+        margin-top: 2rem;
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 768px) {
+        .mobile-menu-toggle {
+          display: flex;
+        }
+
+        .nav nav.menu {
+          display: none;
+        }
+
+        header.site-header {
+          padding: 0.5rem 0;
+        }
+
+        .nav {
+          padding: 0.5rem 0;
+        }
+
+        .brand span {
+          /* display: none; */
+        }
+
+        main {
+          padding-top: 60px;
+        }
+
+        .hero-card {
+          padding: 1rem;
+          gap: 1.5rem;
+        }
+
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .hero p.lead {
+          font-size: 1rem;
+        }
+
+        section {
+          padding: 1.5rem 0;
+        }
+
+        .section-card {
+          padding: 1rem;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+          margin-bottom: 0.8rem;
+        }
+
+        .grid {
+          gap: 1rem;
+        }
+
+        .card {
+          padding: 0.8rem;
+        }
+
+        .card .body {
+          padding: 0.8rem 0 1rem;
+        }
+
+        .tag {
+          font-size: 0.75rem;
+          padding: 0.15rem 0.4rem;
+        }
+
+        ul.clean {
+          margin-left: 1rem;
+        }
+
+        ul.clean li {
+          margin: 0.15rem 0;
+          font-size: 0.9rem;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          text-align: center;
+          gap: 1rem;
+        }
+
+        .footer-left {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .contacts {
+          text-align: center;
+        }
+
+        /* Mobile form optimizations */
+        .signup-form {
+          padding: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+          font-size: 1rem;
+          padding: 1rem 0.8rem;
+          min-height: 44px;
+        }
+
+        .form-group textarea {
+          min-height: 80px;
+        }
+
+        .btn {
+          width: 100%;
+          padding: 1.2rem 2rem;
+          font-size: 1.1rem;
+        }
+
+        /* Mobile grid improvements */
+        .grid.cols-2 {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .grid.cols-3 {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        /* Mobile footer adjustments */
+        footer.site-footer {
+          position: relative;
+          margin-top: 3rem;
+          padding: 1.5rem 0;
+        }
+
+        .age-badge {
+          margin: 0 auto;
+        }
+
+        /* Ensure main content doesn't get covered by footer */
+        main {
+          padding-bottom: 4rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-card {
+          padding: 0.8rem;
+        }
+
+        .hero h1 {
+          font-size: 1.5rem;
+        }
+
+        .hero p.lead {
+          font-size: 0.9rem;
+        }
+
+        .section-card {
+          padding: 0.8rem;
+        }
+
+        h2 {
+          font-size: 1.3rem;
+        }
+
+        .mobile-menu {
+          width: 100%;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+          font-size: 1rem;
+        }
+
+        .btn {
+          padding: 1rem 1.5rem;
+        }
+      }
       .lang button {
         appearance: none;
         border: 0;
@@ -486,8 +774,17 @@
       <div class="container nav">
         <a aria-label="Home" class="brand" href="#top">
           <div aria-hidden="true" class="logo"></div>
-          <span>Distill &amp; Taste</span>
+          <span>Distill & Taste</span>
         </a>
+        <button
+          class="mobile-menu-toggle"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <nav aria-label="Главное меню" class="menu">
           <a data-i18n-title="menu.mission" href="#mission">Наша миссия</a>
           <a data-i18n-title="menu.infusions" href="#infusions">Настойки</a>
@@ -501,6 +798,27 @@
         </div>
       </div>
     </header>
+
+    <!-- Mobile Menu Overlay and Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <nav class="mobile-menu">
+      <a aria-label="Home" class="brand" href="#top">
+        <div aria-hidden="true" class="logo"></div>
+        <span>Distill & Taste</span>
+      </a>
+      <nav aria-label="Главное меню" class="menu">
+        <a data-i18n-title="menu.mission" href="#mission">Наша миссия</a>
+        <a data-i18n-title="menu.infusions" href="#infusions">Настойки</a>
+        <a data-i18n-title="menu.moonshine" href="#moonshine">Самогон</a>
+        <a data-i18n-title="menu.quotes" href="#quotes">Крылатые фразы</a>
+        <a data-i18n-title="menu.facts" href="#facts">Интересные факты</a>
+      </nav>
+      <div aria-label="Language switcher" class="lang" role="group">
+        <button aria-pressed="true" class="active" data-lang="ru">RU</button>
+        <button aria-pressed="false" data-lang="lv">LV</button>
+      </div>
+    </nav>
+
     <main id="top">
       <section class="hero">
         <div class="container hero-card">
@@ -1634,6 +1952,73 @@
               "info"
             );
           });
+        });
+      });
+    </script>
+
+    <script>
+      // Mobile Menu Functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
+        const mobileMenu = document.querySelector(".mobile-menu");
+        const mobileMenuOverlay = document.querySelector(
+          ".mobile-menu-overlay"
+        );
+        const body = document.body;
+
+        if (!mobileMenuToggle || !mobileMenu || !mobileMenuOverlay) return;
+
+        function toggleMobileMenu() {
+          const isActive = mobileMenu.classList.contains("active");
+          const isExpanded =
+            mobileMenuToggle.getAttribute("aria-expanded") === "true";
+
+          mobileMenuToggle.classList.toggle("active");
+          mobileMenu.classList.toggle("active");
+          mobileMenuOverlay.classList.toggle("active");
+
+          // Update aria-expanded for accessibility
+          mobileMenuToggle.setAttribute("aria-expanded", !isExpanded);
+
+          // Prevent body scroll when menu is open
+          if (!isActive) {
+            body.style.overflow = "hidden";
+          } else {
+            body.style.overflow = "";
+          }
+        }
+
+        function closeMobileMenu() {
+          mobileMenuToggle.classList.remove("active");
+          mobileMenu.classList.remove("active");
+          mobileMenuOverlay.classList.remove("active");
+          body.style.overflow = "";
+        }
+
+        // Toggle menu on hamburger button click
+        mobileMenuToggle.addEventListener("click", toggleMobileMenu);
+
+        // Close menu when clicking overlay
+        mobileMenuOverlay.addEventListener("click", closeMobileMenu);
+
+        // Close menu when clicking menu links
+        const mobileMenuLinks = mobileMenu.querySelectorAll("a");
+        mobileMenuLinks.forEach((link) => {
+          link.addEventListener("click", closeMobileMenu);
+        });
+
+        // Close menu on window resize if desktop view
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768) {
+            closeMobileMenu();
+          }
+        });
+
+        // Close menu when pressing Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mobileMenu.classList.contains("active")) {
+            closeMobileMenu();
+          }
         });
       });
     </script>
