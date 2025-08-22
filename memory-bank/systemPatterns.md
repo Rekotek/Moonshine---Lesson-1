@@ -14,6 +14,7 @@ This is a single-page application (SPA) built as a static HTML document with emb
 
 ### 2. Styling System (CSS)
 
+- **Inline CSS**: All styling embedded directly in HTML for performance and simplicity
 - **CSS Variables**: Centralized design tokens for colors, fonts, spacing, and layout
 - **Component-Based Styling**: Reusable CSS classes for cards, buttons, grids, and typography
 - **Responsive Design**: Mobile-first approach with breakpoints for tablet and desktop
@@ -24,6 +25,7 @@ This is a single-page application (SPA) built as a static HTML document with emb
 - **Language Switching**: Dictionary-based internationalization (i18n) system
 - **Smooth Scrolling**: Enhanced navigation with `scrollIntoView` API
 - **Progressive Enhancement**: Core content accessible without JavaScript
+- **Vanilla JavaScript**: No frameworks used - pure JavaScript for language switching and smooth scrolling
 
 ## Key Design Patterns
 

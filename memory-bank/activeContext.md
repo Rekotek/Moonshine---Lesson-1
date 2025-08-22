@@ -22,8 +22,6 @@ I am currently analyzing the Distill & Taste website project and creating its Me
 
 ### Technical Implementation Notes
 
-- **Inline CSS**: All styling embedded directly in HTML for performance
-- **Vanilla JavaScript**: No frameworks used - pure JavaScript for language switching and smooth scrolling
 - **Image Optimization**: Responsive images with fallbacks and error handling
 - **Progressive Enhancement**: Core functionality works without JavaScript
 
